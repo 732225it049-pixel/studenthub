@@ -1,49 +1,34 @@
 
 import React, { useEffect } from 'react';
 
-function Toast({ message, type = 'success', onClose }) {
+export default function Toast({ toast, onClose }) {
   useEffect(() => {
-    if (!message) return;
+    if (!toast) return;
 
     const timer = setTimeout(() => {
-      if (onClose) onClose();
-    }, 3000);
+      onClose?.();
+    }, 4000);
 
     return () => clearTimeout(timer);
-  }, [message, onClose]);
+  }, [toast, onClose]);
 
-  if (!message) return null;
+  if (!toast) return null;
 
   return (
-    <div
-      style={{
-        position: 'fixed',
-        top: '20px',
-        right: '20px',
-        zIndex: 9999,
-        padding: '14px 20px',
-        borderRadius: '8px',
-        color: '#fff',
-        backgroundColor: type === 'error' ? '#dc2626' : '#16a34a',
-        boxShadow: '0 4px 12px rgba(0,0,0,0.2)',
-        maxWidth: '350px'
-      }}
-    >
-      {message}
-      <button
-        onClick={onClose}
-        style={{
-          marginLeft: '15px',
-          color: '#fff',
-          background: 'transparent',
-          border: 'none',
-          cursor: 'pointer'
-        }}
-      >
-        ×
+    <div style={{
+      position: 'fixed',
+      top: '20px',
+      right: '20px',
+      zIndex: 9999,
+      padding: '14px 20px',
+      borderRadius: '8px',
+      color: 'white',
+      background: toast.type === 'error' ? '#dc2626' : '#16a34a'
+    }}>
+      {toast.message}
+      <button onClick={onClose} style={{ marginLeft: '15px' }}>
+        X
       </button>
     </div>
   );
 }
-
-export default Toast;
