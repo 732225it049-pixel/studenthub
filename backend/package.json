@@ -5,8 +5,8 @@
   "description": "StudentHub Student Management System REST API",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node --watch server.js"
+    "start": "node src/server.js",
+"dev": "node --watch src/server.js"
   },
   "engines": {
     "node": ">=18.0.0"
