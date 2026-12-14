@@ -1,5 +1,5 @@
 const express = require('express');
-const validateStudent = require('../middleware/validateStudent');
+const validateStudent = require('./validateStudent')
 const {
   createStudent,
   getStudents,
