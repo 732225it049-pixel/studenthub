@@ -3,8 +3,8 @@ const express = require('express');
 const cors = require('cors');
 require('dotenv').config({ path: path.join(__dirname, '.env') });
 
-const pool = require('./db');
-const initializeDatabase = require('./initDb');
+const pool = require('./config/db');
+const initializeDatabase = require('./config/initDb');
 
 const studentRoutes = require('./routes/studentRoutes');
 const dashboardRoutes = require('./routes/dashboardRoutes');
