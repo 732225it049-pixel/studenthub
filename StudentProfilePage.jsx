@@ -13,9 +13,9 @@ import {
   ExternalLink,
   AlertCircle,
 } from 'lucide-react';
-import Layout from './Layout';
-import LoadingSpinner from './LoadingSpinner';
-import { studentApi } from './api';
+import Layout from '../components/Layout';
+import LoadingSpinner from '../components/LoadingSpinner';
+import { studentApi } from '../services/api';
 
 function splitTags(value) {
   if (!value) return [];

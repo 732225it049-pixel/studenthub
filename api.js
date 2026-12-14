@@ -1,6 +1,14 @@
-const API_BASE_URL = (import.meta.env.VITE_API_URL || 'http://localhost:5000').replace(/\/+$/, '');
+const rawApiUrl = import.meta.env.VITE_API_URL;
+const API_BASE_URL = (
+  rawApiUrl || (import.meta.env.DEV ? 'http://localhost:5000' : '')
+).replace(/\/+$/, '');
 
 async function request(path, options = {}) {
+  if (!API_BASE_URL) {
+    throw new Error(
+      'Backend API URL (VITE_API_URL) is not configured for production.'
+    );
+  }
   const url = `${API_BASE_URL}${path}`;
   const config = {
     headers: {

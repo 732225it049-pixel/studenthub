@@ -2,10 +2,10 @@ import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { AlertCircle } from 'lucide-react';
 
-import Layout from './Layout';
-import LoadingSpinner from './LoadingSpinner';
-import StudentForm from './StudentForm';
-import { studentApi } from './api';
+import Layout from '../components/Layout';
+import LoadingSpinner from '../components/LoadingSpinner';
+import StudentForm from '../components/StudentForm';
+import { studentApi } from '../services/api';
 export default function EditStudentPage({ showToast }) {
   const { id } = useParams();
   const navigate = useNavigate();

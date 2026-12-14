@@ -13,7 +13,7 @@ import {
   ArrowRight,
   CheckCircle2,
 } from 'lucide-react';
-import { studentApi } from './api';
+import { studentApi } from '../services/api';
 
 export default function HomePage() {
   const [liveStats, setLiveStats] = useState(null);

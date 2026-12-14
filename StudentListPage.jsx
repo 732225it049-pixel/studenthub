@@ -14,11 +14,11 @@ import {
   RotateCcw,
 } from 'lucide-react';
 
-import Layout from './Layout';
-import LoadingSpinner from './LoadingSpinner';
-import ConfirmModal from './ConfirmModal';
-import { DEPARTMENTS } from './StudentForm';
-import { studentApi } from './api';
+import Layout from '../components/Layout';
+import LoadingSpinner from '../components/LoadingSpinner';
+import ConfirmModal from '../components/ConfirmModal';
+import { DEPARTMENTS } from '../components/StudentForm';
+import { studentApi } from '../services/api';
 
 function escapeCsvCell(value) {
   const str = value === null || value === undefined ? '' : String(value);
