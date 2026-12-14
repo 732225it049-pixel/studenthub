@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import Layout from '../components/Layout';
-import StudentForm from '../components/StudentForm';
-import { studentApi } from '../services/api';
+import Layout from './Layout';
+import StudentForm from './StudentForm';
+import { studentApi } from './api';
 
 export default function RegisterStudentPage({ showToast }) {
   const navigate = useNavigate();

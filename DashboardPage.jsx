@@ -9,9 +9,9 @@ import {
   Eye,
   TrendingUp,
 } from 'lucide-react';
-import Layout from '../components/Layout';
-import LoadingSpinner from '../components/LoadingSpinner';
-import { studentApi } from '../services/api';
+import Layout from './Layout';
+import LoadingSpinner from './LoadingSpinner';
+import { studentApi } from './api';
 
 function formatYear(year) {
   const map = { 1: '1st Year', 2: '2nd Year', 3: '3rd Year', 4: '4th Year' };
