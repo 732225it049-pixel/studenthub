@@ -1,12 +1,13 @@
+
 {
   "name": "studenthub-backend",
   "version": "1.0.0",
   "type": "commonjs",
   "description": "StudentHub Student Management System REST API",
-  "main": "server.js",
+  "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
-"dev": "node --watch src/server.js"
+    "dev": "node --watch src/server.js"
   },
   "engines": {
     "node": ">=18.0.0"
@@ -16,8 +17,5 @@
     "dotenv": "^16.6.1",
     "express": "^4.22.3",
     "pg": "^8.23.1"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC"
+  }
 }
