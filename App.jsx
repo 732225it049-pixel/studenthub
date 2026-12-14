@@ -1,12 +1,12 @@
 import React, { useState, useCallback } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
-import HomePage from './pages/HomePage';
-import DashboardPage from './pages/DashboardPage';
-import StudentListPage from './pages/StudentListPage';
-import RegisterStudentPage from './pages/RegisterStudentPage';
-import EditStudentPage from './pages/EditStudentPage';
-import StudentProfilePage from './pages/StudentProfilePage';
-import Toast from './components/Toast';
+import HomePage from './HomePage';
+import DashboardPage from './DashboardPage';
+import StudentListPage from './StudentListPage';
+import RegisterStudentPage from './RegisterStudentPage';
+import EditStudentPage from './EditStudentPage';
+import StudentProfilePage from './StudentProfilePage';
+import Toast from './Toast';
 
 export default function App() {
   const [toast, setToast] = useState(null);
