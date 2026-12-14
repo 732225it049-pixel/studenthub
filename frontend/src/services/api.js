@@ -51,7 +51,7 @@ async function request(path, options = {}) {
 export const studentApi = {
   healthCheck: () => request('/api/health'),
 
-  getDashboardStats: () => request('/api/dashboard/stats'),
+  getDashboardStats: () => request('/api/dashboard'),
 
   getStudents: (params = {}) => {
     const query = new URLSearchParams();
