@@ -6,7 +6,7 @@ const {
   getStudentById,
   updateStudent,
   deleteStudent,
-} = require('../controllers/studentController');
+} = require('./studentController')
 
 const router = express.Router();
 
