@@ -1,43 +1,95 @@
+
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import Layout from '../components/Layout';
-import StudentForm from '../components/StudentForm';
-import { studentApi } from '../services/api';
 
-export default function RegisterStudentPage({ showToast }) {
-  const navigate = useNavigate();
-  const [isSubmitting, setIsSubmitting] = useState(false);
+export default function StudentForm({
+  onSubmit,
+  onCancel,
+  isSubmitting = false,
+  submitLabel = 'Save Student'
+}) {
+  const [formData, setFormData] = useState({
+    name: '',
+    register_number: '',
+    department: '',
+    email: ''
+  });
 
-  const handleCreate = async (payload) => {
-    setIsSubmitting(true);
-    try {
-      const res = await studentApi.createStudent(payload);
-      if (showToast) {
-        showToast('Student registered successfully!', 'success');
-      }
-      navigate(`/students/${res.student.id}`);
-    } finally {
-      setIsSubmitting(false);
-    }
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value
+    }));
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    onSubmit(formData);
+  };
+
+  const inputStyle = {
+    width: '100%',
+    padding: '12px',
+    marginTop: '6px',
+    marginBottom: '16px',
+    border: '1px solid #ccc',
+    borderRadius: '6px',
+    fontSize: '16px',
+    boxSizing: 'border-box'
   };
 
   return (
-    <Layout title="Register Student">
-      <div className="page-header">
-        <div>
-          <h1>Student Registration</h1>
-          <p className="page-subtitle">
-            Enter complete personal, academic, technical, and profile details to register a student.
-          </p>
-        </div>
-      </div>
-
-      <StudentForm
-        onSubmit={handleCreate}
-        onCancel={() => navigate('/students')}
-        isSubmitting={isSubmitting}
-        submitLabel="Submit Registration"
+    <form onSubmit={handleSubmit}>
+      <label>Student Name</label>
+      <input
+        style={inputStyle}
+        name="name"
+        value={formData.name}
+        onChange={handleChange}
+        required
       />
-    </Layout>
+
+      <label>Register Number</label>
+      <input
+        style={inputStyle}
+        name="register_number"
+        value={formData.register_number}
+        onChange={handleChange}
+        required
+      />
+
+      <label>Department</label>
+      <input
+        style={inputStyle}
+        name="department"
+        value={formData.department}
+        onChange={handleChange}
+        required
+      />
+
+      <label>Email</label>
+      <input
+        style={inputStyle}
+        type="email"
+        name="email"
+        value={formData.email}
+        onChange={handleChange}
+        required
+      />
+
+      <button type="submit" disabled={isSubmitting}>
+        {isSubmitting ? 'Submitting...' : submitLabel}
+      </button>
+
+      <button
+        type="button"
+        onClick={onCancel}
+        disabled={isSubmitting}
+        style={{ marginLeft: '10px' }}
+      >
+        Cancel
+      </button>
+    </form>
   );
 }
