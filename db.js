@@ -1,6 +1,6 @@
 const path = require('path');
 const { Pool } = require('pg');
-require('dotenv').config({ path: path.join(__dirname, '..', '.env') });
+require('dotenv').config({ path: path.join(__dirname, '.env') });
 
 const isProduction = process.env.NODE_ENV === 'production';
 const useSsl =

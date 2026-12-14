@@ -6,9 +6,9 @@ require('dotenv').config({ path: path.join(__dirname, '.env') });
 const pool = require('./db');
 const initializeDatabase = require('./initDb');
 
-const studentRoutes = require('./studentRoutes');
-const dashboardRoutes = require('./dashboardRoutes');
-const errorHandler = require('./errorHandler');
+const studentRoutes = require('./routes/studentRoutes');
+const dashboardRoutes = require('./routes/dashboardRoutes');
+const errorHandler = require('./middleware/errorHandler');
 const app = express();
 const PORT = process.env.PORT || 5000;
 

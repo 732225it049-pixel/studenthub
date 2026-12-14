@@ -1,21 +1,23 @@
 {
-  "name": "studenthub-frontend",
-  "private": true,
+  "name": "studenthub-backend",
   "version": "1.0.0",
-  "type": "module",
+  "type": "commonjs",
+  "description": "StudentHub Student Management System REST API",
+  "main": "server.js",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
   },
   "dependencies": {
-    "lucide-react": "^0.468.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "react-router-dom": "^6.28.0"
+    "cors": "^2.8.6",
+    "dotenv": "^16.6.1",
+    "express": "^4.22.3",
+    "pg": "^8.23.1"
   },
-  "devDependencies": {
-    "@vitejs/plugin-react": "^4.3.4",
-    "vite": "^5.4.11"
-  }
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
 }

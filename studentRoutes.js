@@ -1,12 +1,12 @@
 const express = require('express');
-const validateStudent = require('./validateStudent')
+const validateStudent = require('../middleware/validateStudent');
 const {
   createStudent,
   getStudents,
   getStudentById,
   updateStudent,
   deleteStudent,
-} = require('./studentController')
+} = require('../controllers/studentController');
 
 const router = express.Router();
 
