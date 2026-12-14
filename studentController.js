@@ -1,4 +1,4 @@
-const pool = require('../config/db');
+const pool = require('../db');
 
 /**
  * Extracts and normalizes student fields from request body.
