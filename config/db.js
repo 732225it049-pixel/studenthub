@@ -1,11 +1,20 @@
 
-const { Pool } = require('pg');
+const fs = require('fs');
+const path = require('path');
+const pool = require('./db');
 
-const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
-  ssl: process.env.DB_SSL === 'true'
-    ? { rejectUnauthorized: false }
-    : false
-});
+async function initializeDatabase() {
+  const schemaPath = path.join(__dirname, '../../schema.sql');
 
-module.exports = pool;
+  if (!fs.existsSync(schemaPath)) {
+    throw new Error('schema.sql file not found in backend folder');
+  }
+
+  const schemaSql = fs.readFileSync(schemaPath, 'utf8');
+
+  await pool.query(schemaSql);
+
+  console.log('Database initialized successfully');
+}
+
+module.exports = initializeDatabase;
