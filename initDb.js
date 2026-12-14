@@ -44,7 +44,9 @@ async function initializeDatabase() {
     );
   }
 
-  const schemaPath = path.join(__dirname, '..', 'schema.sql');
+  const schemaPath = path.join(__dirname, 'schema.sql');
+  console.log('InitDb folder:', __dirname);
+  console.log('Schema file path:', schemaPath);
   const schemaSql = fs.readFileSync(schemaPath, 'utf8');
 
   try {
